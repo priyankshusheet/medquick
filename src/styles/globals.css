@@ -1,0 +1,188 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 226, 43%, 10%;
+    --foreground: 210, 40%, 98%;
+
+    --card: 225, 32%, 14%;
+    --card-foreground: 210, 40%, 98%;
+
+    --popover: 225, 32%, 14%;
+    --popover-foreground: 210, 40%, 98%;
+
+    --primary: 160, 100%, 50%;
+    --primary-foreground: 210, 40%, 98%;
+
+    --secondary: 300, 100%, 50%;
+    --secondary-foreground: 210, 40%, 98%;
+
+    --muted: 240, 5.9%, 30%;
+    --muted-foreground: 240, 5%, 80%;
+
+    --accent: 230, 45%, 30%;
+    --accent-foreground: 210, 40%, 98%;
+
+    --destructive: 350, 100%, 60%;
+    --destructive-foreground: 210, 40%, 98%;
+
+    --border: 215, 32%, 20%;
+    --input: 214.3, 31.8%, 15%;
+    --ring: var(--primary);
+
+    --radius: 0.5rem;
+    
+    --background-default: 226, 43%, 10%;
+    --background-paper: 225, 32%, 14%;
+    --background-accent: 225, 30%, 18%;
+    
+    --text-primary: 0, 0%, 100%;
+    --text-secondary: 225, 30%, 80%;
+    --text-disabled: 225, 15%, 50%;
+    
+    --success-main: 150, 100%, 50%;
+    --success-light: 150, 100%, 60%;
+    --success-dark: 150, 100%, 40%;
+    
+    --error-main: 350, 100%, 60%;
+    --error-light: 350, 100%, 70%;
+    --error-dark: 350, 100%, 50%;
+    
+    --warning-main: 35, 100%, 50%;
+    --warning-light: 35, 100%, 60%;
+    --warning-dark: 35, 100%, 40%;
+    
+    --info-main: 210, 100%, 50%;
+    --info-light: 210, 100%, 60%;
+    --info-dark: 210, 100%, 40%;
+  }
+
+  body {
+    @apply bg-background-default text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    background-color: hsl(var(--background-default));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 255, 204, 0.3);
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 255, 204, 0.5);
+  }
+  
+  /* Text selection */
+  ::selection {
+    background: rgba(0, 255, 204, 0.3);
+    color: hsl(var(--text-primary));
+  }
+}
+
+@layer components {
+  /* DNA glow effect for special elements */
+  .dna-glow {
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.5), 0 0 30px rgba(0, 255, 204, 0.2);
+  }
+  
+  /* Futuristic button hover effect */
+  .btn-futuristic {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+  
+  .btn-futuristic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+    z-index: -1;
+  }
+  
+  .btn-futuristic:hover::before {
+    left: 100%;
+  }
+  
+  /* Tech grid background */
+  .tech-grid-bg {
+    background-image: radial-gradient(hsl(var(--primary)) 1px, transparent 0),
+      radial-gradient(hsl(var(--primary)) 1px, transparent 0);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    background-color: transparent;
+    opacity: 0.05;
+  }
+  
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-background-paper/80 backdrop-blur-sm border border-primary-main/20;
+  }
+  
+  /* Floating animation */
+  .floating {
+    animation: floating 3s ease-in-out infinite;
+  }
+  
+  @keyframes floating {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(0, 10px); }
+    100% { transform: translate(0, 0); }
+  }
+  
+  /* Pulse animation */
+  .pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  
+  /* Glow on hover */
+  .hover-glow {
+    transition: all 0.3s ease;
+  }
+  
+  .hover-glow:hover {
+    text-shadow: 0 0 8px rgba(0, 255, 204, 0.7);
+  }
+  
+  /* Status badges */
+  .status-pending {
+    @apply text-warning-main bg-warning-main/10 px-2 py-0.5 rounded-full text-xs;
+  }
+  
+  .status-approved {
+    @apply text-success-main bg-success-main/10 px-2 py-0.5 rounded-full text-xs;
+  }
+  
+  .status-delivered {
+    @apply text-primary-main bg-primary-main/10 px-2 py-0.5 rounded-full text-xs;
+  }
+  
+  .status-rejected {
+    @apply text-error-main bg-error-main/10 px-2 py-0.5 rounded-full text-xs;
+  }
+}
+
+/* Background and card styling for futuristic design */
+.text-gradient {
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
