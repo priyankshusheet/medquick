@@ -12,7 +12,7 @@ interface DNALoaderProps {
 const DNALoader: React.FC<DNALoaderProps> = ({ 
   className,
   size = 'md',
-  color = "#00FFCC"
+  color = "#6BBE9C"
 }) => {
   const sizes = {
     sm: { height: 40, width: 80, dotSize: 3 },

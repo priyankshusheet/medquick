@@ -111,7 +111,7 @@ const AdminOrdersPage = () => {
                           <Button 
                             variant="ghost" 
                             className="w-full mt-2"
-                            onClick={() => navigate(`/order/${order.id}`)}
+                            onClick={() => navigate(`/admin/order/${order.id}`)}
                           >
                             View Details
                           </Button>
@@ -142,7 +142,7 @@ const AdminOrdersPage = () => {
                 <div 
                   key={order.id}
                   className="flex justify-between items-center p-3 border rounded-md hover:bg-muted/50 cursor-pointer"
-                  onClick={() => navigate(`/order/${order.id}`)}
+                  onClick={() => navigate(`/admin/order/${order.id}`)}
                 >
                   <div>
                     <p className="font-medium">Order #{order.id.slice(-6)}</p>

@@ -4,94 +4,154 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 226, 43%, 10%;
-    --foreground: 210, 40%, 98%;
+  :root, .light {
+    /* HealTether Light Theme */
+    --background: 150 25% 98%;
+    --foreground: 240 22% 18%;
 
-    --card: 225, 32%, 14%;
-    --card-foreground: 210, 40%, 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 22% 18%;
 
-    --popover: 225, 32%, 14%;
-    --popover-foreground: 210, 40%, 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 22% 18%;
 
-    --primary: 160, 100%, 50%;
-    --primary-foreground: 210, 40%, 98%;
+    --primary: 155 39% 50%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 300, 100%, 50%;
-    --secondary-foreground: 210, 40%, 98%;
+    --secondary: 240 22% 25%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 240, 5.9%, 30%;
-    --muted-foreground: 240, 5%, 80%;
+    --muted: 150 15% 92%;
+    --muted-foreground: 240 10% 40%;
 
-    --accent: 230, 45%, 30%;
-    --accent-foreground: 210, 40%, 98%;
+    --accent: 155 30% 92%;
+    --accent-foreground: 240 22% 18%;
 
-    --destructive: 350, 100%, 60%;
-    --destructive-foreground: 210, 40%, 98%;
+    --destructive: 350 80% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 215, 32%, 20%;
-    --input: 214.3, 31.8%, 15%;
+    --border: 155 15% 85%;
+    --input: 155 15% 90%;
     --ring: var(--primary);
 
     --radius: 0.5rem;
     
-    --background-default: 226, 43%, 10%;
-    --background-paper: 225, 32%, 14%;
-    --background-accent: 225, 30%, 18%;
+    --background-default: 150 25% 98%;
+    --background-paper: 0 0% 100%;
+    --background-accent: 155 20% 95%;
     
-    --text-primary: 0, 0%, 100%;
-    --text-secondary: 225, 30%, 80%;
-    --text-disabled: 225, 15%, 50%;
+    --text-primary: 240 22% 18%;
+    --text-secondary: 240 10% 40%;
+    --text-disabled: 240 10% 65%;
     
-    --success-main: 150, 100%, 50%;
-    --success-light: 150, 100%, 60%;
-    --success-dark: 150, 100%, 40%;
+    --success-main: 155 60% 42%;
+    --success-light: 155 60% 52%;
+    --success-dark: 155 60% 32%;
     
-    --error-main: 350, 100%, 60%;
-    --error-light: 350, 100%, 70%;
-    --error-dark: 350, 100%, 50%;
+    --error-main: 350 80% 55%;
+    --error-light: 350 80% 65%;
+    --error-dark: 350 80% 45%;
     
-    --warning-main: 35, 100%, 50%;
-    --warning-light: 35, 100%, 60%;
-    --warning-dark: 35, 100%, 40%;
+    --warning-main: 35 90% 48%;
+    --warning-light: 35 90% 58%;
+    --warning-dark: 35 90% 38%;
     
-    --info-main: 210, 100%, 50%;
-    --info-light: 210, 100%, 60%;
-    --info-dark: 210, 100%, 40%;
+    --info-main: 210 90% 50%;
+    --info-light: 210 90% 60%;
+    --info-dark: 210 90% 40%;
+  }
+
+  .dark {
+    /* HealTether Dark Theme */
+    --background: 240 22% 18%;
+    --foreground: 0 0% 100%;
+
+    --card: 240 20% 22%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 240 20% 22%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 155 39% 58%;
+    --primary-foreground: 240 22% 18%;
+
+    --secondary: 240 22% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 15% 30%;
+    --muted-foreground: 240 5% 80%;
+
+    --accent: 155 30% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 350 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 20% 30%;
+    --input: 240 20% 25%;
+    --ring: var(--primary);
+    
+    --background-default: 240 22% 18%;
+    --background-paper: 240 20% 22%;
+    --background-accent: 240 18% 26%;
+    
+    --text-primary: 0 0% 100%;
+    --text-secondary: 155 20% 80%;
+    --text-disabled: 240 15% 50%;
+    
+    --success-main: 155 60% 50%;
+    --success-light: 155 60% 60%;
+    --success-dark: 155 60% 40%;
+    
+    --error-main: 350 100% 60%;
+    --error-light: 350 100% 70%;
+    --error-dark: 350 100% 50%;
+    
+    --warning-main: 35 100% 50%;
+    --warning-light: 35 100% 60%;
+    --warning-dark: 35 100% 40%;
+    
+    --info-main: 210 100% 50%;
+    --info-light: 210 100% 60%;
+    --info-dark: 210 100% 40%;
   }
 
   body {
-    @apply bg-background-default text-foreground;
+    @apply bg-background text-foreground transition-colors duration-300;
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-x: hidden;
   }
   
-  /* Custom scrollbar */
+  /* Custom scrollbar - Light */
   ::-webkit-scrollbar {
     width: 8px;
-    background-color: hsl(var(--background-default));
+    background-color: hsl(var(--background));
   }
   
   ::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 255, 204, 0.3);
+    background-color: hsl(var(--primary) / 0.3);
     border-radius: 10px;
   }
   
   ::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(0, 255, 204, 0.5);
+    background-color: hsl(var(--primary) / 0.5);
   }
   
   /* Text selection */
   ::selection {
-    background: rgba(0, 255, 204, 0.3);
-    color: hsl(var(--text-primary));
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
   }
 }
 
 @layer components {
   /* DNA glow effect for special elements */
   .dna-glow {
-    box-shadow: 0 0 15px rgba(0, 255, 204, 0.5), 0 0 30px rgba(0, 255, 204, 0.2);
+    box-shadow: 0 0 15px rgba(107, 190, 156, 0.5), 0 0 30px rgba(107, 190, 156, 0.2);
+  }
+  
+  .light .dna-glow {
+    box-shadow: 0 4px 20px rgba(107, 190, 156, 0.25), 0 0 10px rgba(107, 190, 156, 0.15);
   }
   
   /* Futuristic button hover effect */
@@ -159,7 +219,7 @@
   }
   
   .hover-glow:hover {
-    text-shadow: 0 0 8px rgba(0, 255, 204, 0.7);
+    text-shadow: 0 0 8px rgba(107, 190, 156, 0.7);
   }
   
   /* Status badges */

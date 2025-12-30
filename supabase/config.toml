@@ -1,1 +1,10 @@
-project_id = "hzyvrdpegldagtzumynm"
+project_id = "vehssbbxqmfrmtqhlcme"
+
+[functions.create-payment]
+verify_jwt = false
+
+[functions.ocr-prescription]
+verify_jwt = true
+
+[functions.sync-hmis]
+verify_jwt = false

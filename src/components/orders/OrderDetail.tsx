@@ -1,11 +1,13 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Order, useOrders } from '@/contexts/OrderContext';
 import { format } from 'date-fns';
-import { Check, Clock, Package, Phone, MapPin, FileText, X } from 'lucide-react';
+import { Check, Clock, Package, Phone, MapPin, FileText, X, CreditCard, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from '@/components/ui/sonner';
 
 type OrderDetailProps = {
   order: Order;
@@ -14,6 +16,7 @@ type OrderDetailProps = {
 
 const OrderDetail: React.FC<OrderDetailProps> = ({ order, showAdminControls = false }) => {
   const { updateOrderStatus } = useOrders();
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   
   const getStatusIcon = () => {
     switch (order.status) {
@@ -57,6 +60,30 @@ const OrderDetail: React.FC<OrderDetailProps> = ({ order, showAdminControls = fa
     updateOrderStatus(order.id, 'delivered');
   };
 
+  const handlePayment = async () => {
+    setIsProcessingPayment(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('create-payment', {
+        body: { orderId: order.id }
+      });
+
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      if (data?.url) {
+        window.open(data.url, '_blank');
+      } else {
+        throw new Error('No payment URL received');
+      }
+    } catch (error: any) {
+      console.error('Payment error:', error);
+      toast.error(error.message || 'Failed to initiate payment');
+    } finally {
+      setIsProcessingPayment(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <Card className="w-full">
@@ -77,6 +104,35 @@ const OrderDetail: React.FC<OrderDetailProps> = ({ order, showAdminControls = fa
               <p>{getStatusText()}</p>
             </div>
             
+            {/* Pay Now Button for approved orders (customer view) */}
+            {!showAdminControls && order.status === 'approved' && (
+              <div className="bg-primary/10 border border-primary/30 rounded-lg p-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-medium text-text-primary">Payment Required</p>
+                    <p className="text-sm text-text-secondary">Complete payment to proceed</p>
+                  </div>
+                  <Button 
+                    className="bg-primary hover:bg-primary/90"
+                    onClick={handlePayment}
+                    disabled={isProcessingPayment}
+                  >
+                    {isProcessingPayment ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Processing...
+                      </>
+                    ) : (
+                      <>
+                        <CreditCard className="mr-2 h-4 w-4" />
+                        Pay Now - ₹5
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            )}
+
             {/* Admin Controls */}
             {showAdminControls && order.status === 'pending' && (
               <div className="flex gap-3">

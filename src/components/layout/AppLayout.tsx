@@ -55,7 +55,7 @@ const AppLayout: React.FC = () => {
       </motion.main>
       <footer className="bg-background-paper bg-opacity-30 backdrop-blur-sm border-t border-primary-main/20 py-4">
         <div className="container mx-auto px-4 text-center text-sm text-text-secondary">
-          &copy; {new Date().getFullYear()} MedQuick. All rights reserved.
+          &copy; {new Date().getFullYear()} HealTether. All rights reserved.
         </div>
       </footer>
     </div>

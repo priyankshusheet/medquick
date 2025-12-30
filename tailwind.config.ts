@@ -114,10 +114,10 @@ export default {
 				},
 				'glow': {
 					'0%, 100%': { 
-						boxShadow: '0 0 5px rgba(0, 255, 204, 0.5), 0 0 10px rgba(0, 255, 204, 0.3)' 
+						boxShadow: '0 0 5px rgba(107, 190, 156, 0.5), 0 0 10px rgba(107, 190, 156, 0.3)' 
 					},
 					'50%': { 
-						boxShadow: '0 0 20px rgba(0, 255, 204, 0.8), 0 0 30px rgba(0, 255, 204, 0.5)' 
+						boxShadow: '0 0 20px rgba(107, 190, 156, 0.8), 0 0 30px rgba(107, 190, 156, 0.5)' 
 					},
 				},
 				'float': {

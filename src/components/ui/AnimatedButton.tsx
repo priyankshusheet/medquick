@@ -11,7 +11,7 @@ interface AnimatedButtonProps extends React.ComponentProps<typeof Button> {
 
 const AnimatedButton: React.FC<AnimatedButtonProps> = ({ 
   children, 
-  glowColor = "rgba(0, 255, 204, 0.8)", 
+  glowColor = "rgba(107, 190, 156, 0.8)", 
   hoverScale = 1.05,
   className,
   ...props 

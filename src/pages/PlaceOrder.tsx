@@ -134,11 +134,23 @@ const PlaceOrder = () => {
               <div className="space-y-4">
                 <div>
                   <h3 className="font-medium">Delivery Address</h3>
-                  {selectedAddress && (
-                    <div className="mt-2 p-3 bg-gray-50 rounded-md">
-                      <p>{selectedAddress.street}</p>
-                      <p>{selectedAddress.city}, {selectedAddress.state} {selectedAddress.zipCode}</p>
-                      {selectedAddress.landmark && <p>Landmark: {selectedAddress.landmark}</p>}
+                  {selectedAddress ? (
+                    <div className="mt-2 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                      <div className="space-y-1">
+                        <p className="font-semibold text-foreground">{selectedAddress.street}</p>
+                        <p className="text-muted-foreground">
+                          {selectedAddress.city}, {selectedAddress.state} - <span className="font-medium">{selectedAddress.zipCode}</span>
+                        </p>
+                        {selectedAddress.landmark && (
+                          <p className="text-sm text-muted-foreground">
+                            <span className="font-medium">Landmark:</span> {selectedAddress.landmark}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-2 p-3 bg-muted rounded-md text-muted-foreground">
+                      No address selected
                     </div>
                   )}
                 </div>
