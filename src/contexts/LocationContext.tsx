@@ -1,3 +1,23 @@
+/* ============================================================================
+ * LOCATION CONTEXT - CUSTOMER DELIVERY MODULE
+ * ============================================================================
+ * 
+ * PURPOSE: Manages customer location detection and saved delivery addresses
+ * for the B2C medicine delivery feature.
+ * 
+ * CURRENT STATUS: DISABLED (routes commented out)
+ * 
+ * REASON FOR KEEPING:
+ * - May be useful for B2B if pharmacies need location-based features
+ * - Can be repurposed for pharmacy location management
+ * - Home delivery feature may be added as optional module for hospitals
+ * 
+ * B2B POTENTIAL USE CASES:
+ * - Detect pharmacy branch location for inventory routing
+ * - Calculate delivery zones for hospital pharmacy deliveries
+ * - Vendor location management for purchase orders
+ * ============================================================================
+ */
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from '@/components/ui/sonner';

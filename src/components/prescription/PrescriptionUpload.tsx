@@ -18,8 +18,9 @@ const PrescriptionUpload: React.FC<PrescriptionUploadProps> = ({ onUpload }) => 
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (!['image/jpeg', 'image/png', 'image/jpg', 'application/pdf'].includes(file.type)) {
-      toast.error('Only JPEG, PNG, and PDF files are allowed');
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp', 'application/pdf'];
+    if (!allowedTypes.includes(file.type)) {
+      toast.error('Only PNG, JPEG, WEBP images and PDF files are allowed');
       return;
     }
 
@@ -101,7 +102,7 @@ const PrescriptionUpload: React.FC<PrescriptionUploadProps> = ({ onUpload }) => 
           type="file"
           ref={fileInputRef}
           className="hidden"
-          accept="image/jpeg,image/png,image/jpg,application/pdf"
+          accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp,application/pdf"
           onChange={handleFileChange}
         />
 
@@ -142,7 +143,7 @@ const PrescriptionUpload: React.FC<PrescriptionUploadProps> = ({ onUpload }) => 
             <div className="border-2 border-dashed border-gray-300 rounded-md p-8 w-full text-center mt-4">
               <FileText className="h-12 w-12 mx-auto text-gray-400" />
               <p className="mt-2 text-sm text-gray-500">
-                {isUploading ? 'Processing...' : 'PNG, JPG or PDF up to 5MB'}
+                {isUploading ? 'Processing...' : 'Images (PNG, JPG, WEBP) or PDF up to 5MB'}
               </p>
             </div>
           )}

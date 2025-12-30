@@ -13,23 +13,20 @@ interface GlowingTextProps {
 
 const GlowingText: React.FC<GlowingTextProps> = ({ 
   children, 
-  glowColor = "rgba(0, 255, 204, 0.8)",
+  glowColor,
   className = "",
   animate = true,
   pulseIntensity = 1.2,
 }) => {
+  // Use CSS variable based glow that adapts to theme
+  const defaultGlow = "hsl(155 39% 50% / 0.6)";
+  const glow = glowColor || defaultGlow;
+  
   return animate ? (
     <motion.span
-      className={cn("relative z-10", className)}
-      style={{
-        textShadow: `0 0 10px ${glowColor}`,
-      }}
+      className={cn("relative z-10 text-primary font-semibold", className)}
       animate={{ 
-        textShadow: [
-          `0 0 4px ${glowColor}`,
-          `0 0 ${8 * pulseIntensity}px ${glowColor}`,
-          `0 0 4px ${glowColor}`
-        ]
+        opacity: [1, 0.85, 1]
       }}
       transition={{ 
         duration: 2, 
@@ -42,10 +39,7 @@ const GlowingText: React.FC<GlowingTextProps> = ({
     </motion.span>
   ) : (
     <span
-      className={cn("relative z-10", className)}
-      style={{
-        textShadow: `0 0 10px ${glowColor}`,
-      }}
+      className={cn("relative z-10 text-primary font-semibold", className)}
     >
       {children}
     </span>

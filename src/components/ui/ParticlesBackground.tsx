@@ -19,7 +19,7 @@ const ParticlesBackground: React.FC<ParticlesBackgroundProps> = ({ variant = 'de
         return {
           particles: {
             number: { value: 100, density: { enable: true, value_area: 800 } },
-            color: { value: "#00ffcc" },
+            color: { value: "#6BBE9C" },
             shape: { type: "circle" },
             opacity: { value: 0.5, random: true },
             size: { value: 3, random: true },
@@ -35,7 +35,7 @@ const ParticlesBackground: React.FC<ParticlesBackgroundProps> = ({ variant = 'de
         return {
           particles: {
             number: { value: 20, density: { enable: true, value_area: 1000 } },
-            color: { value: "#ff00ff" },
+            color: { value: "#232337" },
             shape: { type: "circle" },
             opacity: { value: 0.8, random: false },
             size: { value: 8, random: true, anim: { enable: true, speed: 2 } },
@@ -52,7 +52,7 @@ const ParticlesBackground: React.FC<ParticlesBackgroundProps> = ({ variant = 'de
         return {
           particles: {
             number: { value: 40, density: { enable: true, value_area: 1200 } },
-            color: { value: ["#00ffcc", "#0095ff", "#ff00ff"] },
+            color: { value: ["#6BBE9C", "#4a9d7e", "#232337"] },
             shape: { type: "circle" },
             opacity: { value: 0.6, random: true },
             size: { value: 2, random: true },
@@ -69,7 +69,7 @@ const ParticlesBackground: React.FC<ParticlesBackgroundProps> = ({ variant = 'de
             links: {
               enable: true,
               distance: 150,
-              color: "#00ffcc",
+              color: "#6BBE9C",
               opacity: 0.2,
               width: 1
             }
